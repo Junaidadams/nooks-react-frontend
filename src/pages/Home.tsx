@@ -1,4 +1,5 @@
 import { ButtonLink } from '@/components/Button'
+import { SearchForm } from '@/features/search/SearchForm'
 
 export default function Home() {
   return (
@@ -9,7 +10,10 @@ export default function Home() {
         Find restaurants, takeaways, cafés and bakeries near you, with their halaal certification
         shown up front.
       </p>
-      <ButtonLink to="/discover" size="lg" className="mt-8">
+      <div className="mt-8 max-w-xl">
+        <SearchForm />
+      </div>
+      <ButtonLink to="/discover" size="lg" variant="secondary" className="mt-4">
         Find food near me
       </ButtonLink>
     </section>
