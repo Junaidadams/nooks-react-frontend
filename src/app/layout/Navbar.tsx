@@ -1,6 +1,7 @@
 import clsx from 'clsx'
 import { useEffect, useId, useState } from 'react'
 import { NavLink } from 'react-router'
+import { useAuth } from '@/features/auth/useAuth'
 import { Logo } from '@/components/Logo'
 import { ButtonLink } from '@/components/Button'
 import { mainLinks } from '../navigation'
@@ -14,6 +15,7 @@ const linkClasses = ({ isActive }: { isActive: boolean }) =>
 export function Navbar() {
   const [open, setOpen] = useState(false)
   const menuId = useId()
+  const { isSignedIn } = useAuth()
 
   useEffect(() => {
     if (!open) return
@@ -37,9 +39,15 @@ export function Navbar() {
               {link.label}
             </NavLink>
           ))}
-          <ButtonLink to="/login" variant="primary" size="sm" className="ml-3">
-            Log in
-          </ButtonLink>
+          {isSignedIn ? (
+            <ButtonLink to="/account" size="sm" className="ml-3">
+              My account
+            </ButtonLink>
+          ) : (
+            <ButtonLink to="/login" size="sm" className="ml-3">
+              Log in
+            </ButtonLink>
+          )}
         </nav>
 
         <button
@@ -68,9 +76,15 @@ export function Navbar() {
               {link.label}
             </NavLink>
           ))}
-          <ButtonLink to="/login" size="md" className="mt-2" onClick={close}>
-            Log in
-          </ButtonLink>
+          {isSignedIn ? (
+            <ButtonLink to="/account" className="mt-2" onClick={close}>
+              My account
+            </ButtonLink>
+          ) : (
+            <ButtonLink to="/login" className="mt-2" onClick={close}>
+              Log in
+            </ButtonLink>
+          )}
         </div>
       </nav>
     </header>

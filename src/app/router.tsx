@@ -1,5 +1,6 @@
 import type { ComponentType } from 'react'
 import { createBrowserRouter } from 'react-router'
+import { RequireAuth } from '@/features/auth/RequireAuth'
 import RouteError from '@/pages/RouteError'
 import Home from '@/pages/Home'
 import { Layout } from './layout/Layout'
@@ -26,6 +27,16 @@ export const router = createBrowserRouter([
           { path: 'terms', ...page(() => import('@/pages/Terms')) },
           { path: 'contact', ...page(() => import('@/pages/Contact')) },
           { path: 'login', ...page(() => import('@/pages/Login')) },
+          { path: 'register', ...page(() => import('@/pages/Register')) },
+          { path: 'verify-email', ...page(() => import('@/pages/VerifyEmail')) },
+          { path: 'reset-password', ...page(() => import('@/pages/ResetPassword')) },
+          {
+            element: <RequireAuth />,
+            children: [
+              { path: 'account', ...page(() => import('@/pages/Account')) },
+              { path: 'account/likes', ...page(() => import('@/pages/MyLikes')) },
+            ],
+          },
           ...(import.meta.env.DEV
             ? [{ path: 'styleguide', ...page(() => import('@/pages/Styleguide')) }]
             : []),

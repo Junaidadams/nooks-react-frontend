@@ -1,5 +1,5 @@
-import { ComingSoon } from './ComingSoon'
+import { AuthPlaceholder } from './AuthPlaceholder'
 
 export default function Login() {
-  return <ComingSoon title="Log in" />
+  return <AuthPlaceholder title="Log in" />
 }

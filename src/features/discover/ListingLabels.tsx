@@ -1,5 +1,4 @@
 import { Badge } from '@/components/Badge'
-import { HeartIcon } from '@/components/Icons'
 import { categoryLabels } from './categories'
 import { formatDistance } from './format'
 import type { HalaalStatus } from './types'
@@ -9,7 +8,6 @@ export type ListingLabelData = {
   category: ListingCategory
   halaalStatus: HalaalStatus
   certifierShortName: string | null
-  likeCount: number
   isOpenNow?: boolean | null
   distanceMeters?: number
 }
@@ -32,13 +30,6 @@ export function ListingLabels({ listing }: { listing: ListingLabelData }) {
       {listing.distanceMeters !== undefined && (
         <span className="text-xs text-muted">{formatDistance(listing.distanceMeters)}</span>
       )}
-      <span
-        className="inline-flex items-center gap-1 text-xs text-muted"
-        aria-label={`${listing.likeCount} likes`}
-      >
-        <HeartIcon className="size-3.5" />
-        {listing.likeCount}
-      </span>
     </div>
   )
 }
